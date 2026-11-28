@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Motors – Module 2 Revision</title>
+<style>
+:root{--bg:#f1f2ec;--card:#f9f9f5;--tx:#27302b;--mu:#5d6862;--ac:#3b6a5c;--ln:#d5d9d0;--hi:#e4ebe3}
+@media (prefers-color-scheme:dark){:root{--bg:#1c2220;--card:#232a27;--tx:#d8ded8;--mu:#9aa59e;--ac:#8dbfae;--ln:#37403c;--hi:#2a3430}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 Georgia,"Times New Roman",serif}
+header{padding:28px 18px 8px;max-width:760px;margin:auto}
+h1{font:600 1.7rem/1.25 system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--mu)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap;padding:10px 14px}
+nav a{display:inline-block;font:14px system-ui,sans-serif;color:var(--tx);text-decoration:none;padding:4px 11px;border:1px solid var(--ln);border-radius:14px;margin-right:6px}
+nav a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+section{padding-top:26px}
+h2{font:600 1.35rem/1.3 system-ui,sans-serif;color:var(--ac);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+h3{font:600 1.05rem system-ui,sans-serif;margin:20px 0 4px}
+p,ul{margin:8px 0}
+li{margin:3px 0}
+.f{background:var(--hi);border-left:3px solid var(--ac);padding:8px 14px;margin:10px 0;overflow-x:auto;font-size:1.02rem}
+.f div{margin:2px 0}
+figure{margin:14px 0;background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:10px;text-align:center}
+figcaption{font:13px system-ui,sans-serif;color:var(--mu);margin-top:4px}
+svg{max-width:100%;height:auto;stroke:var(--tx);fill:none;stroke-width:1.5}
+svg text{fill:var(--tx);stroke:none;font:12px system-ui,sans-serif}
+svg .c1{stroke:var(--ac);stroke-width:2}
+svg .c2{stroke:var(--mu);stroke-width:2;stroke-dasharray:5 3}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--ln);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--hi)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:6px;margin:10px 0;padding:2px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:9px 0;color:var(--ac)}
+details[open] summary{border-bottom:1px solid var(--ln);margin-bottom:6px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;font:14px system-ui,sans-serif;margin:6px 0}
+.flow div{width:min(330px,100%);border:1px solid var(--ln);background:var(--hi);padding:6px 10px;border-radius:5px;text-align:center}
+.flow .l{background:none;border:0;border-left:2px solid var(--ac);border-radius:0;width:auto;color:var(--mu);padding:3px 12px;text-align:left}
+.note{font-size:.95rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+<h1>DC Motors: Module 2 Revision</h1>
+<p>B.Tech. Electrical Machines. Tap a numerical to reveal its solution.</p>
+</header>
+<nav>
+<a href="#emf">Back emf &amp; torque</a><a href="#class">Types</a><a href="#char">Characteristics</a><a href="#start">Starting</a><a href="#brake">Braking</a><a href="#speed">Speed control</a><a href="#eff">Losses &amp; efficiency</a><a href="#test">Testing</a><a href="#sum">Formula sheet</a>
+</nav>
+<main>
+
+<section id="emf">
+<h2>1. Back emf and torque equation</h2>
+<p>When the armature of a DC motor carries current in the field, it rotates, and its conductors cut flux. By Faraday’s law an emf is induced in them. By Lenz’s law this emf opposes the cause, which is the supply voltage, so it is called the <b>back emf (E<sub>b</sub>)</b>.</p>
+<figure>
+<svg viewBox="0 0 320 150" width="320" role="img" aria-label="Shunt motor equivalent circuit">
+<path d="M20 20H300M20 130H300M20 20V130M110 20V35M110 60V73M110 117V130M230 20V35M230 60V130"/>
+<rect x="100" y="35" width="20" height="25"/><rect x="220" y="35" width="20" height="25"/>
+<circle cx="110" cy="95" r="22"/>
+<text x="6" y="80">V</text><text x="124" y="52">Ra</text><text x="98" y="99">M</text><text x="136" y="92">Eb</text><text x="246" y="52">Rsh</text>
+<text x="60" y="14">I</text><text x="116" y="14">Ia</text><text x="236" y="14">Ish</text>
+</svg>
+<figcaption>Equivalent circuit of a shunt motor</figcaption></figure>
+<div class="f"><div>V = E<sub>b</sub> + I<sub>a</sub>R<sub>a</sub> &nbsp;⇒&nbsp; E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub></div></div>
+<h3>Back emf equation</h3>
+<p>Let P = poles, φ = flux per pole (Wb), Z = total conductors, A = parallel paths, N = speed (rpm). One conductor cuts flux Pφ in one revolution (time 60/N s), so its average emf is PφN/60. Each parallel path has Z/A conductors in series:</p>
+<div class="f"><div>E<sub>b</sub> = PφZN / (60A) = K<sub>a</sub>φN</div><div>or E<sub>b</sub> = K<sub>e</sub>φω, with ω = 2πN/60 rad/s</div></div>
+<h3>Torque equation (derivation)</h3>
+<p>Electrical power converted to mechanical (gross mechanical power) is P<sub>m</sub> = E<sub>b</sub>I<sub>a</sub>. Mechanically, P<sub>m</sub> = T<sub>a</sub>ω. Equating:</p>
+<div class="f"><div>T<sub>a</sub>·(2πN/60) = [PφZN/(60A)]·I<sub>a</sub></div><div>T<sub>a</sub> = (PZ / 2πA)·φI<sub>a</sub> = 0.159·(PZ/A)·φI<sub>a</sub> N·m</div><div>T<sub>a</sub> = K<sub>t</sub>φI<sub>a</sub> &nbsp;and&nbsp; T<sub>a</sub> = 9.55·E<sub>b</sub>I<sub>a</sub>/N</div></div>
+<p>So armature torque ∝ φI<sub>a</sub>. Shaft torque T<sub>sh</sub> is slightly less because of rotational losses: T<sub>sh</sub> = P<sub>out</sub>/ω.</p>
+<p class="note">Back emf regulates the armature current: if load rises, speed falls, E<sub>b</sub> falls, I<sub>a</sub> = (V − E<sub>b</sub>)/R<sub>a</sub> rises, and torque rises to meet the load. This is the self-regulating nature of a DC motor.</p>
+<details><summary>Numerical 1: back emf and torque</summary>
+<p>A 220 V motor has R<sub>a</sub> = 0.5 Ω, takes I<sub>a</sub> = 20 A at 1000 rpm. Find E<sub>b</sub>, P<sub>m</sub> and T<sub>a</sub>.</p>
+<p>E<sub>b</sub> = 220 − 20×0.5 = <b>210 V</b>. P<sub>m</sub> = 210×20 = <b>4200 W</b>. T<sub>a</sub> = 9.55×4200/1000 = <b>40.1 N·m</b>.</p></details>
+</section>
+
+<section id="class">
+<h2>2. Classification and steady-state equations</h2>
+<p>DC motors are classified by how the field winding is connected relative to the armature.</p>
+<table>
+<tr><th>Type</th><th>Connection</th><th>Steady-state equations</th></tr>
+<tr><td>Separately excited</td><td>Field from independent source</td><td>E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub>; I = I<sub>a</sub>; φ independent of load</td></tr>
+<tr><td>Shunt</td><td>Field (high R, many turns) in parallel with armature</td><td>I = I<sub>a</sub> + I<sub>sh</sub>; I<sub>sh</sub> = V/R<sub>sh</sub>; E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub></td></tr>
+<tr><td>Series</td><td>Field (low R, few thick turns) in series with armature</td><td>I = I<sub>a</sub> = I<sub>se</sub>; E<sub>b</sub> = V − I<sub>a</sub>(R<sub>a</sub> + R<sub>se</sub>)</td></tr>
+<tr><td>Compound, long shunt</td><td>Shunt field across (armature + series field)</td><td>I<sub>a</sub> = I − I<sub>sh</sub>; E<sub>b</sub> = V − I<sub>a</sub>(R<sub>a</sub> + R<sub>se</sub>); I<sub>sh</sub> = V/R<sub>sh</sub></td></tr>
+<tr><td>Compound, short shunt</td><td>Shunt field across armature only</td><td>I<sub>se</sub> = I; E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub> − IR<sub>se</sub>; I<sub>sh</sub> = (V − IR<sub>se</sub>)/R<sub>sh</sub></td></tr>
+</table>
+<p>Compound motors are <b>cumulative</b> if the series field aids the shunt field, and <b>differential</b> if it opposes it. Cumulative is common; differential can give unstable (rising) speed and is rarely used.</p>
+<details><summary>Numerical 2: shunt motor</summary>
+<p>A 220 V shunt motor has R<sub>a</sub> = 0.2 Ω, R<sub>sh</sub> = 110 Ω, line current 41 A. Find E<sub>b</sub> and P<sub>m</sub>.</p>
+<p>I<sub>sh</sub> = 220/110 = 2 A; I<sub>a</sub> = 41 − 2 = 39 A; E<sub>b</sub> = 220 − 39×0.2 = <b>212.2 V</b>; P<sub>m</sub> = 212.2×39 ≈ <b>8276 W</b>.</p></details>
+</section>
+
+<section id="char">
+<h2>3. Characteristics of DC motors</h2>
+<p>Three curves matter: torque vs I<sub>a</sub> (electrical), speed vs I<sub>a</sub>, and speed vs torque (mechanical).</p>
+<h3>Derivation of the speed relation</h3>
+<div class="f"><div>N = E<sub>b</sub>/(K<sub>a</sub>φ) = (V − I<sub>a</sub>R<sub>a</sub>)/(K<sub>a</sub>φ), so N ∝ E<sub>b</sub>/φ</div><div>Between two loads: N<sub>2</sub>/N<sub>1</sub> = (E<sub>b2</sub>/E<sub>b1</sub>)·(φ<sub>1</sub>/φ<sub>2</sub>)</div></div>
+<figure>
+<svg viewBox="0 0 540 170" width="540" role="img" aria-label="Speed and torque characteristics">
+<path d="M40 10V140H250M320 10V140H520"/>
+<path class="c1" d="M40 45L250 62"/>
+<path class="c2" d="M45 12Q85 105 250 125"/>
+<path d="M40 38Q130 52 250 100" stroke-dasharray="2 3"/>
+<path class="c1" d="M320 140L520 40"/>
+<path class="c2" d="M320 140Q420 132 520 15"/>
+<text x="150" y="160">Ia</text><text x="410" y="160">Ia</text><text x="6" y="14">N</text><text x="296" y="14">Ta</text>
+<text x="190" y="40" style="fill:var(--ac)">Shunt</text><text x="60" y="95">Series</text><text x="150" y="85">Compound</text>
+<text x="330" y="80" style="fill:var(--ac)">Shunt</text><text x="440" y="70">Series</text>
+</svg>
+<figcaption>Left: speed vs I<sub>a</sub>. Right: torque vs I<sub>a</sub></figcaption></figure>
+<h3>Shunt motor</h3>
+<ul>
+<li>φ is nearly constant, so T ∝ I<sub>a</sub> (straight line through origin).</li>
+<li>N falls only 3–5% from no load to full load, so it is a <b>constant-speed</b> motor.</li>
+<li>Speed–torque: N = V/(K<sub>a</sub>φ) − [R<sub>a</sub>/(K<sub>a</sub>K<sub>t</sub>φ²)]·T, a gently drooping line.</li>
+<li>Starting torque is moderate. Used for lathes, fans, pumps, machine tools.</li>
+<li>Never open the field circuit: φ drops to residual, and speed rises dangerously.</li>
+</ul>
+<h3>Series motor</h3>
+<ul>
+<li>φ ∝ I<sub>a</sub> before saturation, so <b>T ∝ I<sub>a</sub>²</b>; after saturation T ∝ I<sub>a</sub>.</li>
+<li>N ∝ E<sub>b</sub>/I<sub>a</sub>, so speed is high at light load and falls sharply as load rises (N ∝ 1/I<sub>a</sub> approx.), N ∝ 1/√T.</li>
+<li>Very high starting torque. Used for traction, cranes, hoists.</li>
+<li><b>Must never be started or run at no load</b>: speed becomes dangerously high. It is always coupled directly or by gear, never by belt.</li>
+</ul>
+<h3>Compound motor</h3>
+<p>Cumulative compound combines a good starting torque (series) with limited no-load speed (shunt). Used for presses, shears, elevators, rolling mills. Differential compound gives a rising speed with load and is avoided.</p>
+<details><summary>Numerical 3: series motor speed</summary>
+<p>A 220 V series motor with R<sub>a</sub> + R<sub>se</sub> = 1 Ω draws 20 A at 800 rpm. Find the speed at 10 A, assuming flux ∝ current.</p>
+<p>E<sub>b1</sub> = 220 − 20 = 200 V; E<sub>b2</sub> = 220 − 10 = 210 V. N<sub>2</sub> = 800 × (210/200) × (20/10) = <b>1680 rpm</b>. Torque ratio T<sub>2</sub>/T<sub>1</sub> = (10/20)² = 0.25.</p></details>
+</section>
+
+<section id="start">
+<h2>4. Starting of DC motors</h2>
+<p>At standstill N = 0, so E<sub>b</sub> = 0 and the armature current is I<sub>st</sub> = V/R<sub>a</sub>. R<sub>a</sub> is tiny, so this is 15–20 times rated current: it burns the commutator, damages the windings, and jerks the load. A <b>starter</b> inserts external resistance R<sub>st</sub> in series with the armature and removes it in steps as the motor accelerates and E<sub>b</sub> builds up.</p>
+<div class="f"><div>I<sub>st</sub> = V / (R<sub>a</sub> + R<sub>st</sub>) &nbsp;⇒&nbsp; R<sub>st</sub> = V/I<sub>st</sub> − R<sub>a</sub></div></div>
+<h3>Three-point starter</h3>
+<p>Terminals: <b>L</b> (line), <b>A</b> (armature), <b>F</b> (field). Parts and roles:</p>
+<ul>
+<li><b>Starting resistance</b> split into sections, with studs.</li>
+<li><b>Handle</b> moved clockwise from OFF; a spring returns it to OFF.</li>
+<li><b>No-volt coil (hold-on coil)</b> in series with the shunt field. It holds the handle at the ON position with an electromagnet. If supply fails or the field circuit opens, the coil de-energises and the spring returns the handle to OFF. This also protects against dangerous overspeed on field failure.</li>
+<li><b>Overload release (OLR)</b>: an electromagnet that shorts the no-volt coil on overcurrent, which trips the handle OFF.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 330 170" width="330" role="img" aria-label="Three point starter schematic">
+<path d="M10 30H50M230 30H255M285 30H300V62M300 98V150H10M50 30V60M50 84V103H150M200 103H240V150"/>
+<circle cx="50" cy="30" r="3"/><circle cx="110" cy="30" r="3"/><circle cx="140" cy="30" r="3"/><circle cx="170" cy="30" r="3"/><circle cx="200" cy="30" r="3"/><circle cx="230" cy="30" r="3"/>
+<path class="c1" d="M50 30L105 18"/>
+<rect x="110" y="38" width="120" height="14"/><rect x="255" y="22" width="30" height="16"/>
+<rect x="38" y="60" width="24" height="24"/><rect x="150" y="95" width="50" height="16"/>
+<circle cx="300" cy="80" r="18"/>
+<text x="293" y="84">M</text><text x="4" y="22">L+</text><text x="4" y="144">L−</text><text x="150" y="68">R (starting)</text><text x="256" y="16">OLR</text><text x="36" y="76" style="font-size:9px">NVC</text><text x="152" y="126">Shunt field</text><text x="66" y="14">Handle</text><text x="305" y="58">A</text>
+</svg>
+<figcaption>Simplified three-point starter</figcaption></figure>
+<p class="note"><b>Drawback:</b> the no-volt coil is in the field circuit, so when speed is raised by field weakening with a rheostat, the coil current falls and may release the handle. The <b>four-point starter</b> fixes this by putting the no-volt coil across the supply through a separate fourth terminal.</p>
+<details><summary>Numerical 4: starting resistance</summary>
+<p>220 V motor, R<sub>a</sub> = 0.5 Ω, full-load armature current 40 A. Limit starting current to 1.5× full load.</p>
+<p>I<sub>st</sub> = 60 A. R<sub>st</sub> = 220/60 − 0.5 = <b>3.17 Ω</b> (the unprotected start would be 220/0.5 = 440 A).</p></details>
+</section>
+
+<section id="brake">
+<h2>5. Braking (concepts)</h2>
+<table>
+<tr><th>Method</th><th>Principle</th><th>Remarks</th></tr>
+<tr><td><b>Regenerative</b></td><td>E<sub>b</sub> made greater than V (for example, load drives motor above no-load speed, or field strengthened). I<sub>a</sub> reverses, machine acts as a generator and returns energy to the supply.</td><td>Energy-saving. Works only above base speed. Used for downhill traction, lowering hoists. Cannot stop a motor fully.</td></tr>
+<tr><td><b>Dynamic (rheostatic)</b></td><td>Armature disconnected from supply and connected across a resistor, field kept excited. The machine becomes a generator; kinetic energy is dissipated as heat in the resistor.</td><td>Smooth, simple. Braking torque falls as speed falls, so it cannot hold at standstill.</td></tr>
+<tr><td><b>Plugging (reverse current)</b></td><td>Armature connections (or supply polarity) reversed while running. Now V and E<sub>b</sub> add, so a series resistor R = (V + E<sub>b</sub>)/I<sub>max</sub> − R<sub>a</sub> is needed.</td><td>Strongest braking, gives a quick stop. High energy loss. Supply must be cut at zero speed or the motor reverses.</td></tr>
+</table>
+</section>
+
+<section id="speed">
+<h2>6. Speed control of shunt and series motors</h2>
+<p>From the speed equation, speed can be changed through three quantities:</p>
+<div class="f"><div>N ∝ (V − I<sub>a</sub>R<sub>a</sub>) / φ</div></div>
+<h3>A. Shunt motor</h3>
+<p><b>Field (flux) control.</b> A rheostat R<sub>f</sub> in series with the shunt field reduces I<sub>sh</sub>, so φ falls and N rises. It gives speeds <b>above base speed</b>.</p>
+<ul>
+<li>Cheap, efficient (I<sub>sh</sub> is small), smooth.</li>
+<li>Speed range limited (about 3:1) by commutation and stability.</li>
+<li>Works at constant power: if φ falls, I<sub>a</sub> must rise for the same torque, so maximum torque drops as speed rises (T ∝ 1/N).</li>
+</ul>
+<p><b>Armature (rheostatic) control.</b> External resistance R<sub>e</sub> in series with the armature lowers the voltage across it, so E<sub>b</sub> and N fall. This gives speeds <b>below base speed</b>.</p>
+<ul>
+<li>Constant torque capability (φ and rated I<sub>a</sub> unchanged).</li>
+<li>Wasteful: I<sub>a</sub>²R<sub>e</sub> loss, poor efficiency, speed varies with load.</li>
+</ul>
+<p><b>Armature voltage control (Ward-Leonard or chopper/rectifier).</b> Varying V applied to the armature gives smooth speed control from zero to base speed with high efficiency. This is common in modern drives.</p>
+<h3>B. Series motor</h3>
+<ul>
+<li><b>Field diverter</b> across the series field: reduces field current, so speed rises above normal.</li>
+<li><b>Tapped field</b>: fewer series turns in use, so φ falls and speed rises.</li>
+<li><b>Armature diverter</b>: resistor across the armature changes I<sub>a</sub> for a given load, giving speeds below normal.</li>
+<li><b>Series resistance</b> in the line: lowers armature voltage and speed (common in trams).</li>
+<li><b>Series–parallel</b> connection of two motors (traction): series gives half voltage per motor, so low speed; parallel gives full voltage, so high speed.</li>
+</ul>
+<details><summary>Numerical 5: field control</summary>
+<p>A 220 V shunt motor, R<sub>a</sub> = 0.5 Ω, takes I<sub>a</sub> = 20 A at 1000 rpm. Flux is reduced to 80% at constant load torque. Find the new speed.</p>
+<p>Constant torque: φ<sub>1</sub>I<sub>a1</sub> = φ<sub>2</sub>I<sub>a2</sub> ⇒ I<sub>a2</sub> = 20/0.8 = 25 A. E<sub>b1</sub> = 220 − 10 = 210 V; E<sub>b2</sub> = 220 − 12.5 = 207.5 V. N<sub>2</sub> = 1000 × (207.5/210) × (1/0.8) ≈ <b>1235 rpm</b>.</p></details>
+<details><summary>Numerical 6: armature resistance control</summary>
+<p>Same motor, torque constant, speed to be reduced to 800 rpm with full field. Find the external resistance.</p>
+<p>Constant torque and φ ⇒ I<sub>a</sub> = 20 A. E<sub>b2</sub> = 210 × 800/1000 = 168 V. Total R = (220 − 168)/20 = 2.6 Ω, so R<sub>e</sub> = 2.6 − 0.5 = <b>2.1 Ω</b>.</p></details>
+</section>
+
+<section id="eff">
+<h2>7. Power flow, losses and efficiency</h2>
+<div class="flow">
+<div>Electrical input = V·I</div>
+<div class="l">− Armature copper loss I<sub>a</sub>²R<sub>a</sub> and field copper loss V·I<sub>sh</sub> (series: I²R<sub>se</sub>)</div>
+<div>Gross mechanical power = E<sub>b</sub>I<sub>a</sub></div>
+<div class="l">− Rotational losses: iron (hysteresis + eddy) + friction + windage</div>
+<div>Shaft output = T<sub>sh</sub>·ω</div>
+</div>
+<p>Losses: <b>constant losses</b> W<sub>c</sub> (iron, friction, windage, shunt field copper, at constant speed and flux) and <b>variable losses</b> (I<sub>a</sub>²R<sub>a</sub>, which grows with load). Stray load loss is usually neglected.</p>
+<div class="f"><div>η = Output / Input = (Input − Total losses) / Input</div><div>Electrical η = E<sub>b</sub>I<sub>a</sub>/VI &nbsp; and &nbsp; Mechanical η = Output/(E<sub>b</sub>I<sub>a</sub>)</div></div>
+<h3>Condition for maximum efficiency</h3>
+<p>For a shunt motor with supply V, neglect I<sub>sh</sub> relative to I<sub>a</sub> (so I ≈ I<sub>a</sub>):</p>
+<div class="f"><div>η = 1 − (W<sub>c</sub> + I<sub>a</sub>²R<sub>a</sub>) / (V I<sub>a</sub>)</div><div>η is maximum when d/dI<sub>a</sub> [W<sub>c</sub>/I<sub>a</sub> + I<sub>a</sub>R<sub>a</sub>] = 0 ⇒ −W<sub>c</sub>/I<sub>a</sub>² + R<sub>a</sub> = 0</div><div><b>I<sub>a</sub>²R<sub>a</sub> = W<sub>c</sub></b> &nbsp;(variable loss = constant loss)</div><div>I<sub>a,max η</sub> = √(W<sub>c</sub>/R<sub>a</sub>)</div></div>
+<details><summary>Numerical 7: efficiency</summary>
+<p>A 220 V shunt motor takes 25 A line current, I<sub>sh</sub> = 1 A, R<sub>a</sub> = 0.4 Ω, rotational losses 300 W. Find η.</p>
+<p>I<sub>a</sub> = 24 A. Input = 220×25 = 5500 W. Armature Cu = 24²×0.4 = 230.4 W. Field Cu = 220 W. E<sub>b</sub>I<sub>a</sub> = 5500 − 220 − 230.4 = 5049.6 W. Output = 5049.6 − 300 = 4749.6 W. η = 4749.6/5500 = <b>86.4%</b>.</p></details>
+</section>
+
+<section id="test">
+<h2>8. Testing of DC machines</h2>
+<h3>8.1 Swinburne’s test (no-load test)</h3>
+<p>An indirect test for <b>shunt and compound</b> machines (constant flux). Run the machine as a motor at no load on rated voltage and speed. Measure V, no-load line current I<sub>0</sub>, and I<sub>sh</sub>. Measure R<sub>a</sub> separately (cold, by voltage-drop).</p>
+<div class="f"><div>I<sub>a0</sub> = I<sub>0</sub> − I<sub>sh</sub></div><div>Constant losses W<sub>c</sub> = V I<sub>0</sub> − I<sub>a0</sub>²R<sub>a</sub> &nbsp;(rotational + field copper)</div></div>
+<p>At a load with armature current I<sub>a</sub> (assume W<sub>c</sub> constant):</p>
+<div class="f"><div><b>Motor:</b> I = I<sub>a</sub> + I<sub>sh</sub>, input = VI, losses = W<sub>c</sub> + I<sub>a</sub>²R<sub>a</sub>, η = (VI − losses)/VI</div><div><b>Generator:</b> I<sub>a</sub> = I<sub>L</sub> + I<sub>sh</sub>, output = V I<sub>L</sub>, η = VI<sub>L</sub>/(VI<sub>L</sub> + losses)</div></div>
+<ul>
+<li><b>Merits:</b> simple, low power consumption, efficiency can be found at any load.</li>
+<li><b>Demerits:</b> not applicable to series motors (cannot run at no load); no check of commutation or temperature rise; ignores armature reaction and stray load loss; the true hot R<sub>a</sub> differs from the cold value.</li>
+</ul>
+<details><summary>Numerical 8: Swinburne</summary>
+<p>A 220 V shunt machine: no-load current 3 A, I<sub>sh</sub> = 1 A, R<sub>a</sub> = 0.5 Ω. Find the motor efficiency at line current 21 A.</p>
+<p>I<sub>a0</sub> = 2 A; W<sub>c</sub> = 220×3 − 4×0.5 = 658 W. At load: I<sub>a</sub> = 20 A; Cu loss = 400×0.5 = 200 W. Losses = 858 W; input = 220×21 = 4620 W. η = (4620 − 858)/4620 = <b>81.4%</b>.</p></details>
+
+<h3>8.2 Hopkinson’s test (regenerative / back-to-back test)</h3>
+<p>Needs <b>two identical shunt machines</b> coupled on one shaft and connected in parallel across the supply. Field currents are adjusted so that one (the motor) drives the other (the generator), which feeds power back to the motor. The supply then provides <b>only the losses</b> of the two machines.</p>
+<figure>
+<svg viewBox="0 0 320 120" width="320" role="img" aria-label="Hopkinson test setup">
+<rect x="130" y="4" width="60" height="22"/><text x="138" y="19">Supply V</text>
+<path d="M160 26V40M80 40H240M80 40V45M240 40V45M105 70H215"/>
+<circle cx="80" cy="70" r="25"/><circle cx="240" cy="70" r="25"/>
+<text x="68" y="74">Motor</text><text x="220" y="74">Gen</text><text x="132" y="64">coupled</text>
+<text x="162" y="36">I1</text><text x="92" y="108">Ia(m) = I1 + I2</text><text x="220" y="108">I2</text>
+</svg>
+<figcaption>Generator output I<sub>2</sub> flows to the motor; supply gives I<sub>1</sub></figcaption></figure>
+<p>Let I<sub>1</sub> = current from supply (excluding the motor field), I<sub>2</sub> = generator armature current, so motor armature current = I<sub>1</sub> + I<sub>2</sub>; I<sub>shm</sub> and I<sub>shg</sub> are the field currents.</p>
+<div class="f"><div>Supply power V I<sub>1</sub> = total armature Cu loss + total stray (rotational) loss</div><div>W<sub>stray,total</sub> = V I<sub>1</sub> − R<sub>a</sub>[(I<sub>1</sub> + I<sub>2</sub>)² + I<sub>2</sub>²]</div><div>Each machine: W<sub>s</sub> = W<sub>stray,total</sub>/2 (equal rotational loss assumed)</div><div><b>Motor:</b> input = V(I<sub>1</sub> + I<sub>2</sub> + I<sub>shm</sub>); losses = (I<sub>1</sub>+I<sub>2</sub>)²R<sub>a</sub> + V I<sub>shm</sub> + W<sub>s</sub></div><div><b>Generator:</b> output = V I<sub>2</sub>; losses = I<sub>2</sub>²R<sub>a</sub> + V I<sub>shg</sub> + W<sub>s</sub></div></div>
+<ul>
+<li><b>Merits:</b> tests at full load with small power from the supply; temperature rise and commutation are checked; constant flux and stray load loss are included, so accuracy is good.</li>
+<li><b>Demerits:</b> two identical machines needed; the machines are not loaded equally in practice.</li>
+</ul>
+<details><summary>Numerical 9: Hopkinson</summary>
+<p>Two identical 250 V shunt machines, R<sub>a</sub> = 0.1 Ω. Supply current I<sub>1</sub> = 15 A, generator current I<sub>2</sub> = 100 A, motor field current 3 A. Find the motor efficiency.</p>
+<p>Motor I<sub>a</sub> = 115 A, generator I<sub>a</sub> = 100 A. V I<sub>1</sub> = 3750 W. Armature Cu = 0.1(115² + 100²) = 2322.5 W. Total stray = 3750 − 2322.5 = 1427.5 W, so W<sub>s</sub> = 713.75 W each. Motor input = 250×(115 + 3) = 29,500 W. Losses = 1322.5 + 750 + 713.75 = 2786.25 W. η = (29,500 − 2786.25)/29,500 = <b>90.6%</b>.</p></details>
+
+<h3>8.3 Retardation (running-down) test</h3>
+<p>Used to find the rotational losses and the moment of inertia J. The motor is run slightly above rated speed, the armature supply is cut, and the speed falls under the action of rotational losses alone. The stored kinetic energy supplies the losses:</p>
+<div class="f"><div>Rotational loss P<sub>r</sub> = −d(½Jω²)/dt = −Jω·dω/dt</div><div>P<sub>r</sub> = J (2π/60)² N (−dN/dt) &nbsp;(N in rpm, J in kg·m², dN/dt in rpm/s)</div></div>
+<p>Plot N vs t, draw a tangent at rated speed to get dN/dt. If the field remains excited the loss includes iron loss; if the field is off, the loss is mechanical only.</p>
+<p><b>Finding J when unknown:</b> repeat the run-down, but now with an extra known load, a resistor R connected across the armature (field excited) so the machine acts as a generator. The extra power W<sub>e</sub> = E<sub>b</sub>²/R (or V<sub>t</sub>²/R) is known. Let the slopes be (dN/dt)<sub>1</sub> (free) and (dN/dt)<sub>2</sub> (loaded):</p>
+<div class="f"><div>P<sub>r</sub> = k·N·s<sub>1</sub>; &nbsp;P<sub>r</sub> + W<sub>e</sub> = k·N·s<sub>2</sub> &nbsp;with k = J(2π/60)²</div><div>W<sub>e</sub> = k N (s<sub>2</sub> − s<sub>1</sub>) &nbsp;⇒&nbsp; J = W<sub>e</sub> / [(2π/60)² N (s<sub>2</sub> − s<sub>1</sub>)]</div></div>
+<details><summary>Numerical 10: retardation</summary>
+<p>J = 2.5 kg·m². The speed falls from 1030 to 970 rpm in 15 s with the supply cut. Find the rotational loss at 1000 rpm.</p>
+<p>dN/dt = 60/15 = 4 rpm/s. P<sub>r</sub> = 2.5 × (0.10472)² × 1000 × 4 ≈ <b>110 W</b>. (Check with ω = 104.72 rad/s: dω/dt = 0.419, P = 2.5×104.72×0.419 ≈ 110 W.)</p></details>
+
+<h3>8.4 Separation of rotational losses</h3>
+<p>Rotational (stray) loss W<sub>r</sub> = iron loss + mechanical loss (friction + windage). They are separated by their different dependence on flux and speed.</p>
+<ul>
+<li><b>Iron loss</b> exists only when the field is excited. Hysteresis ∝ f ∝ N; eddy ∝ f² ∝ N² (at constant flux).</li>
+<li><b>Mechanical loss</b>: friction ∝ N; windage ∝ N³. It does not depend on flux.</li>
+</ul>
+<p><b>Method 1 (field on/off):</b> drive the machine at the same speed (a) with the field excited and (b) with the field unexcited (machine driven by another motor, or run-down). Case (b) gives mechanical loss only. Iron loss = (a) − (b).</p>
+<p><b>Method 2 (speed variation, no-load shunt motor):</b> keep field current constant and vary the armature voltage. At each speed, W<sub>r</sub> = E<sub>b</sub>I<sub>a0</sub> = V I<sub>a0</sub> − I<sub>a0</sub>²R<sub>a</sub>. Plot W<sub>r</sub>/N against N. Since W<sub>r</sub> = aN + bN² + cN³ (hysteresis + friction in a, eddy in b, windage in c), the intercept on the W<sub>r</sub>/N axis gives a, and the curve shows b and c. Repeat with the field off to get the mechanical portion alone.</p>
+<p>Retardation test with field on and off gives the same separation using the run-down slopes.</p>
+</section>
+
+<section id="sum">
+<h2>9. Formula sheet</h2>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Back emf</td><td>E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub> = PφZN/60A</td></tr>
+<tr><td>Torque</td><td>T = 0.159 (PZ/A) φI<sub>a</sub> = 9.55 E<sub>b</sub>I<sub>a</sub>/N</td></tr>
+<tr><td>Speed ratio</td><td>N<sub>2</sub>/N<sub>1</sub> = (E<sub>b2</sub>/E<sub>b1</sub>)(φ<sub>1</sub>/φ<sub>2</sub>)</td></tr>
+<tr><td>Shunt / series torque</td><td>T ∝ I<sub>a</sub> / T ∝ I<sub>a</sub>² (unsaturated)</td></tr>
+<tr><td>Starting resistance</td><td>R<sub>st</sub> = V/I<sub>st</sub> − R<sub>a</sub></td></tr>
+<tr><td>Armature resistance control</td><td>R<sub>e</sub> = (V − E<sub>b2</sub>)/I<sub>a</sub> − R<sub>a</sub></td></tr>
+<tr><td>Max efficiency</td><td>I<sub>a</sub>²R<sub>a</sub> = W<sub>c</sub></td></tr>
+<tr><td>Swinburne</td><td>W<sub>c</sub> = V I<sub>0</sub> − I<sub>a0</sub>²R<sub>a</sub></td></tr>
+<tr><td>Hopkinson stray loss (each)</td><td>½[V I<sub>1</sub> − R<sub>a</sub>((I<sub>1</sub>+I<sub>2</sub>)² + I<sub>2</sub>²)]</td></tr>
+<tr><td>Retardation loss</td><td>P<sub>r</sub> = J(2π/60)² N (−dN/dt)</td></tr>
+</table>
+</section>
+
+</main>
+</body>
+</html>
